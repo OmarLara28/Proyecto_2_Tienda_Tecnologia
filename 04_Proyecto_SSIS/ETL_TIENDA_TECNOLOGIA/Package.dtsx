@@ -1,0 +1,2934 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2026 9:53:25 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ETL-DEV"
+  DTS:CreatorName="ETL-DEV\developer"
+  DTS:DTSID="{4F92BB88-9265-4E66-A140-6D81A10FF7C1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="3082"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{F6809BED-79A9-4D84-83E4-0AAB8BE2DABC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{73AB250B-2043-45AB-AB32-571E15CA20FD}"
+      DTS:ObjectName="localhost.DW_TIENDA_TECNOLOGIA">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=DW_TIENDA_TECNOLOGIA;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-Package-{73AB250B-2043-45AB-AB32-571E15CA20FD}localhost.DW_TIENDA_TECNOLOGIA;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{3C7274B8-2894-44B2-9A43-0EFC83CD9E14}"
+      DTS:ObjectName="MYSQL_TIENDA_TECNOLOGIA.root">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=root;Dsn=MYSQL_TIENDA_TECNOLOGIA;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"></DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{CBAD9F0C-497B-4A72-8ADC-D417DD280610}"
+      DTS:ObjectName="MYSQL_TIENDA_TECNOLOGIA.root 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=root;Dsn=MYSQL_TIENDA_TECNOLOGIA;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"></DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DIM_CLIENTE"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{22E3EE25-9277-4C7F-BEE1-60B612A843F9}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DIM_CLIENTE"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DIM_CLIENTE]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_cliente]"
+                      cachedDataType="i4"
+                      cachedName="id_cliente"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_cliente]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_cliente]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="nombre"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[apellido]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="apellido"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[apellido]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[apellido]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[correo]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="correo"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[correo]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[correo]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[telefono]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="telefono"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[telefono]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[telefono]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[provincia]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="provincia"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[provincia]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[provincia]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="nombre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[apellido]"
+                      dataType="wstr"
+                      length="100"
+                      name="apellido" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[correo]"
+                      dataType="wstr"
+                      length="100"
+                      name="correo" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[telefono]"
+                      dataType="wstr"
+                      length="20"
+                      name="telefono" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[provincia]"
+                      dataType="wstr"
+                      length="50"
+                      name="provincia" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    id_cliente,
+    nombre,
+    apellido,
+    correo,
+    telefono,
+    provincia
+FROM bd_tienda_tecnologia.clientes</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_cliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_cliente]"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_cliente]"
+                      name="id_cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[nombre]"
+                      length="200"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre]"
+                      name="nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[apellido]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[apellido]"
+                      length="200"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[apellido]"
+                      name="apellido"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[correo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[correo]"
+                      length="200"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[correo]"
+                      name="correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[telefono]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[telefono]"
+                      length="40"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[telefono]"
+                      name="telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[provincia]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[provincia]"
+                      length="100"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[provincia]"
+                      name="provincia"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[nombre]"
+                      dataType="wstr"
+                      length="200"
+                      name="nombre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[apellido]"
+                      dataType="wstr"
+                      length="200"
+                      name="apellido" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[correo]"
+                      dataType="wstr"
+                      length="200"
+                      name="correo" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[telefono]"
+                      dataType="wstr"
+                      length="40"
+                      name="telefono" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[provincia]"
+                      dataType="wstr"
+                      length="100"
+                      name="provincia" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_cliente]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_cliente]"
+                      name="id_cliente" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[nombre]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[nombre]"
+                      name="nombre" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[apellido]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[apellido]"
+                      name="apellido" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[correo]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[correo]"
+                      name="correo" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[telefono]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[telefono]"
+                      name="telefono" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[provincia]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[provincia]"
+                      name="provincia" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DIM_CLIENTE.Paths[Salida de origen de ADO NET]"
+              endId="Package\ETL_DIM_CLIENTE\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de ADO NET"
+              startId="Package\ETL_DIM_CLIENTE\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DIM_FECHA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{35F51AD9-F280-4028-B8BF-5A0BD228A633}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DIM_FECHA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DIM_FECHA\Conversión de datos"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversión de datos;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Conversión de datos"
+              name="Conversión de datos"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos]"
+                  name="Entrada de conversión de datos">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[fecha]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="fecha"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[fecha]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[trimestre]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="trimestre"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[trimestre]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[mes]"
+                      cachedDataType="wstr"
+                      cachedLength="6"
+                      cachedName="mes"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[mes]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[id_fecha]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="id_fecha"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[dia]"
+                      cachedDataType="wstr"
+                      cachedLength="6"
+                      cachedName="dia"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[dia]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[anio]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="anio"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[anio]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos]"
+                  exclusionGroup="1"
+                  name="Salida de conversión de datos"
+                  synchronousInputId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[fecha_conv]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[fecha_conv]"
+                      name="fecha_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[fecha]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[trimestre_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[trimestre_conv]"
+                      name="trimestre_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[trimestre]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[mes_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[mes_conv]"
+                      name="mes_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[mes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[id_fecha_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[id_fecha_conv]"
+                      name="id_fecha_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[dia_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[dia_conv]"
+                      name="dia_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[dia]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[anio_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[anio_conv]"
+                      name="anio_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[anio]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de error de conversión de datos]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de conversión de datos"
+                  synchronousInputId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DIM_FECHA\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DIM_FECHA]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_fecha_conv]"
+                      cachedDataType="i4"
+                      cachedName="id_fecha_conv"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_fecha]"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[id_fecha_conv]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[fecha_conv]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha_conv"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha]"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[fecha_conv]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[dia_conv]"
+                      cachedDataType="i4"
+                      cachedName="dia_conv"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[dia]"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[dia_conv]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[mes_conv]"
+                      cachedDataType="i4"
+                      cachedName="mes_conv"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[mes]"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[mes_conv]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[trimestre_conv]"
+                      cachedDataType="i4"
+                      cachedName="trimestre_conv"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[trimestre]"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[trimestre_conv]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[anio_conv]"
+                      cachedDataType="i4"
+                      cachedName="anio_conv"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[anio]"
+                      lineageId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos].Columns[anio_conv]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_fecha]"
+                      dataType="i4"
+                      name="id_fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[dia]"
+                      dataType="i4"
+                      name="dia" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[mes]"
+                      dataType="i4"
+                      name="mes" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[trimestre]"
+                      dataType="i4"
+                      name="trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[anio]"
+                      dataType="i4"
+                      name="anio" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_FECHA\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_FECHA\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DIM_FECHA\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT DATE_FORMAT(fecha_venta, '%Y%m%d') AS id_fecha, DATE_FORMAT(fecha_venta, '%Y-%m-%d') AS fecha, CAST(DAY(fecha_venta) AS CHAR) AS dia, CAST(MONTH(fecha_venta) AS CHAR) AS mes, CAST(QUARTER(fecha_venta) AS CHAR) AS trimestre, CAST(YEAR(fecha_venta) AS CHAR) AS anio FROM bd_tienda_tecnologia.ventas;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_fecha]"
+                      length="16"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]"
+                      name="id_fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[fecha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[fecha]"
+                      length="20"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[fecha]"
+                      name="fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[dia]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[dia]"
+                      length="6"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[dia]"
+                      name="dia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[mes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[mes]"
+                      length="6"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[mes]"
+                      name="mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[trimestre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[trimestre]"
+                      length="4"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[trimestre]"
+                      name="trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[anio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[anio]"
+                      length="8"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[anio]"
+                      name="anio"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_fecha]"
+                      dataType="wstr"
+                      length="16"
+                      name="id_fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[fecha]"
+                      dataType="wstr"
+                      length="20"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[dia]"
+                      dataType="wstr"
+                      length="6"
+                      name="dia" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[mes]"
+                      dataType="wstr"
+                      length="6"
+                      name="mes" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[trimestre]"
+                      dataType="wstr"
+                      length="4"
+                      name="trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[anio]"
+                      dataType="wstr"
+                      length="8"
+                      name="anio" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_fecha]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_fecha]"
+                      name="id_fecha" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[fecha]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[fecha]"
+                      name="fecha" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[dia]"
+                      dataType="wstr"
+                      length="6"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[dia]"
+                      name="dia" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[mes]"
+                      dataType="wstr"
+                      length="6"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[mes]"
+                      name="mes" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[trimestre]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[trimestre]"
+                      name="trimestre" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[anio]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[anio]"
+                      name="anio" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DIM_FECHA.Paths[Salida de conversión de datos]"
+              endId="Package\ETL_DIM_FECHA\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de conversión de datos"
+              startId="Package\ETL_DIM_FECHA\Conversión de datos.Outputs[Salida de conversión de datos]" />
+            <path
+              refId="Package\ETL_DIM_FECHA.Paths[Salida de origen de ADO NET]"
+              endId="Package\ETL_DIM_FECHA\Conversión de datos.Inputs[Entrada de conversión de datos]"
+              name="Salida de origen de ADO NET"
+              startId="Package\ETL_DIM_FECHA\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DIM_PRODUCTO"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{06E5F961-211D-47CC-977B-3F3BB8C9B54F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DIM_PRODUCTO"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DIM_PRODUCTO]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_producto]"
+                      cachedDataType="i4"
+                      cachedName="id_producto"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_producto]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_producto]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[nombre_producto]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="nombre_producto"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre_producto]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre_producto]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[marca]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="marca"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[marca]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[marca]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="categoria"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[categoria]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[categoria]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[precio]"
+                      cachedDataType="numeric"
+                      cachedName="precio"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[precio]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_producto]"
+                      dataType="i4"
+                      name="id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre_producto]"
+                      dataType="wstr"
+                      length="100"
+                      name="nombre_producto" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[marca]"
+                      dataType="wstr"
+                      length="50"
+                      name="marca" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="100"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio]"
+                      dataType="numeric"
+                      name="precio"
+                      precision="12"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT p.id_producto, p.nombre_producto, p.marca, c.nombre_categoria AS categoria, p.precio FROM bd_tienda_tecnologia.productos p INNER JOIN bd_tienda_tecnologia.categorias c ON p.id_categoria = c.id_categoria;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_producto]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_producto]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_producto]"
+                      name="id_producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre_producto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[nombre_producto]"
+                      length="200"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre_producto]"
+                      name="nombre_producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[marca]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[marca]"
+                      length="100"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[marca]"
+                      name="marca"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[categoria]"
+                      length="200"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[categoria]"
+                      name="categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[precio]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[precio]"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[precio]"
+                      name="precio"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_producto]"
+                      dataType="i4"
+                      name="id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[nombre_producto]"
+                      dataType="wstr"
+                      length="200"
+                      name="nombre_producto" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[marca]"
+                      dataType="wstr"
+                      length="100"
+                      name="marca" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="200"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[precio]"
+                      dataType="numeric"
+                      name="precio"
+                      precision="12"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_producto]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_producto]"
+                      name="id_producto" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[nombre_producto]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[nombre_producto]"
+                      name="nombre_producto" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[marca]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[marca]"
+                      name="marca" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[categoria]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[categoria]"
+                      name="categoria" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[precio]"
+                      dataType="numeric"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[precio]"
+                      name="precio"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DIM_PRODUCTO.Paths[Salida de origen de ADO NET]"
+              endId="Package\ETL_DIM_PRODUCTO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de ADO NET"
+              startId="Package\ETL_DIM_PRODUCTO\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DIM_SUCURSAL"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{3CA73D2B-3C37-4952-8B9B-F62FCBCC2D43}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DIM_SUCURSAL"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DIM_SUCURSAL]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[id_sucursal]"
+                      cachedDataType="i4"
+                      cachedName="id_sucursal"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_sucursal]"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_sucursal]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[nombre_sucursal]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="nombre_sucursal"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre_sucursal]"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre_sucursal]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[provincia]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="provincia"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[provincia]"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[provincia]" />
+                    <inputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[canton]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="canton"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[canton]"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[canton]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_sucursal]"
+                      dataType="i4"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre_sucursal]"
+                      dataType="wstr"
+                      length="100"
+                      name="nombre_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[provincia]"
+                      dataType="wstr"
+                      length="50"
+                      name="provincia" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[canton]"
+                      dataType="wstr"
+                      length="50"
+                      name="canton" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT id_sucursal, nombre_sucursal, provincia, canton FROM bd_tienda_tecnologia.sucursales;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_sucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_sucursal]"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_sucursal]"
+                      name="id_sucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre_sucursal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[nombre_sucursal]"
+                      length="200"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[nombre_sucursal]"
+                      name="nombre_sucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[provincia]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[provincia]"
+                      length="100"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[provincia]"
+                      name="provincia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[canton]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[canton]"
+                      length="100"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[canton]"
+                      name="canton"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_sucursal]"
+                      dataType="i4"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[nombre_sucursal]"
+                      dataType="wstr"
+                      length="200"
+                      name="nombre_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[provincia]"
+                      dataType="wstr"
+                      length="100"
+                      name="provincia" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[canton]"
+                      dataType="wstr"
+                      length="100"
+                      name="canton" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_sucursal]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_sucursal]"
+                      name="id_sucursal" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[nombre_sucursal]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[nombre_sucursal]"
+                      name="nombre_sucursal" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[provincia]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[provincia]"
+                      name="provincia" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[canton]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[canton]"
+                      name="canton" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DIM_SUCURSAL.Paths[Salida de origen de ADO NET]"
+              endId="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de ADO NET"
+              startId="Package\ETL_DIM_SUCURSAL\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_HECHO_VENTAS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{DDD6C8F1-95BB-4A40-9655-BCB0356F2359}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_HECHO_VENTAS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_HECHO_VENTAS\Conversión de datos"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversión de datos;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Conversión de datos"
+              name="Conversión de datos"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Inputs[Entrada de conversión de datos]"
+                  name="Entrada de conversión de datos">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[id_fecha]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="id_fecha"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de conversión de datos]"
+                  exclusionGroup="1"
+                  name="Salida de conversión de datos"
+                  synchronousInputId="Package\ETL_HECHO_VENTAS\Conversión de datos.Inputs[Entrada de conversión de datos]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de conversión de datos].Columns[id_fecha_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de conversión de datos].Columns[id_fecha_conv]"
+                      name="id_fecha_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                          name="SourceInputColumnLineageID">#{Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de error de conversión de datos]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de conversión de datos"
+                  synchronousInputId="Package\ETL_HECHO_VENTAS\Conversión de datos.Inputs[Entrada de conversión de datos]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[HECHO_VENTAS]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.DW_TIENDA_TECNOLOGIA]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_venta]"
+                      cachedDataType="i4"
+                      cachedName="id_venta"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_venta]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_venta]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_cliente]"
+                      cachedDataType="i4"
+                      cachedName="id_cliente"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_cliente]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_cliente]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_producto]"
+                      cachedDataType="i4"
+                      cachedName="id_producto"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_producto]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_producto]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_sucursal]"
+                      cachedDataType="i4"
+                      cachedName="id_sucursal"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_sucursal]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_sucursal]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[precio_unitario]"
+                      cachedDataType="numeric"
+                      cachedName="precio_unitario"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_unitario]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[precio_unitario]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[total_venta]"
+                      cachedDataType="numeric"
+                      cachedName="total_venta"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[total_venta]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[total_venta]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[metodo_pago]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="metodo_pago"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[metodo_pago]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[metodo_pago]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_detalle]"
+                      cachedDataType="i4"
+                      cachedName="id_detalle"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_detalle]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_detalle]" />
+                    <inputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[id_fecha_conv]"
+                      cachedDataType="i4"
+                      cachedName="id_fecha_conv"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_fecha]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de conversión de datos].Columns[id_fecha_conv]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_detalle]"
+                      dataType="i4"
+                      name="id_detalle" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_venta]"
+                      dataType="i4"
+                      name="id_venta" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_producto]"
+                      dataType="i4"
+                      name="id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_sucursal]"
+                      dataType="i4"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[id_fecha]"
+                      dataType="i4"
+                      name="id_fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_unitario]"
+                      dataType="numeric"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[total_venta]"
+                      dataType="numeric"
+                      name="total_venta"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[metodo_pago]"
+                      dataType="wstr"
+                      length="50"
+                      name="metodo_pago" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT d.id_detalle, v.id_venta, v.id_cliente, d.id_producto, v.id_sucursal, DATE_FORMAT(v.fecha_venta, '%Y%m%d') AS id_fecha, d.cantidad, d.precio_unitario, CAST(d.cantidad * d.precio_unitario AS DECIMAL(18,2)) AS total_venta, v.metodo_pago FROM bd_tienda_tecnologia.detalle_ventas d INNER JOIN bd_tienda_tecnologia.ventas v ON d.id_venta = v.id_venta;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[MYSQL_TIENDA_TECNOLOGIA.root 1]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_detalle]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_detalle]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_detalle]"
+                      name="id_detalle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_venta]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_venta]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_venta]"
+                      name="id_venta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_cliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_cliente]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_cliente]"
+                      name="id_cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_producto]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_producto]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_producto]"
+                      name="id_producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_sucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_sucursal]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_sucursal]"
+                      name="id_sucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_fecha]"
+                      length="16"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[id_fecha]"
+                      name="id_fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[cantidad]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[precio_unitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[precio_unitario]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[precio_unitario]"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[total_venta]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[total_venta]"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[total_venta]"
+                      name="total_venta"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[metodo_pago]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[metodo_pago]"
+                      length="100"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[metodo_pago]"
+                      name="metodo_pago"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_detalle]"
+                      dataType="i4"
+                      name="id_detalle" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_venta]"
+                      dataType="i4"
+                      name="id_venta" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_producto]"
+                      dataType="i4"
+                      name="id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_sucursal]"
+                      dataType="i4"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[id_fecha]"
+                      dataType="wstr"
+                      length="16"
+                      name="id_fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[precio_unitario]"
+                      dataType="numeric"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[total_venta]"
+                      dataType="numeric"
+                      name="total_venta"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[metodo_pago]"
+                      dataType="wstr"
+                      length="100"
+                      name="metodo_pago" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_detalle]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_detalle]"
+                      name="id_detalle" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_venta]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_venta]"
+                      name="id_venta" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_cliente]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_cliente]"
+                      name="id_cliente" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_producto]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_producto]"
+                      name="id_producto" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_sucursal]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_sucursal]"
+                      name="id_sucursal" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_fecha]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[id_fecha]"
+                      name="id_fecha" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[precio_unitario]"
+                      dataType="numeric"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[precio_unitario]"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[total_venta]"
+                      dataType="numeric"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[total_venta]"
+                      name="total_venta"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[metodo_pago]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[metodo_pago]"
+                      name="metodo_pago" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_HECHO_VENTAS.Paths[Salida de conversión de datos]"
+              endId="Package\ETL_HECHO_VENTAS\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de conversión de datos"
+              startId="Package\ETL_HECHO_VENTAS\Conversión de datos.Outputs[Salida de conversión de datos]" />
+            <path
+              refId="Package\ETL_HECHO_VENTAS.Paths[Salida de origen de ADO NET]"
+              endId="Package\ETL_HECHO_VENTAS\Conversión de datos.Inputs[Entrada de conversión de datos]"
+              name="Salida de origen de ADO NET"
+              startId="Package\ETL_HECHO_VENTAS\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\LIMPIAR_DATA_WAREHOUSE"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{6BFA869F-EAC6-453C-A93A-05E860FDAB8B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="LIMPIAR_DATA_WAREHOUSE"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73AB250B-2043-45AB-AB32-571E15CA20FD}"
+          SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;&#xA;IF DB_NAME() &lt;&gt; 'DW_TIENDA_TECNOLOGIA'&#xA;    THROW 50001, 'Base de datos incorrecta', 1;&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;DELETE FROM dbo.HECHO_VENTAS;&#xA;DELETE FROM dbo.DIM_CLIENTE;&#xA;DELETE FROM dbo.DIM_PRODUCTO;&#xA;DELETE FROM dbo.DIM_SUCURSAL;&#xA;DELETE FROM dbo.DIM_FECHA;&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{C01DEDC7-81F5-4AC6-BE9E-63746F5AB2CC}"
+      DTS:From="Package\ETL_DIM_CLIENTE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\ETL_DIM_PRODUCTO" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{B104F264-7682-4816-ABFA-E5C6014B809B}"
+      DTS:From="Package\ETL_DIM_PRODUCTO"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\ETL_DIM_SUCURSAL" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{B57BC599-937C-4E30-BE8E-AD178641B470}"
+      DTS:From="Package\ETL_DIM_SUCURSAL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\ETL_DIM_FECHA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{2E7B072E-7EFF-4406-9BBD-700189D192A5}"
+      DTS:From="Package\ETL_DIM_FECHA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\ETL_HECHO_VENTAS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{A85079DA-B4A7-478B-B001-90627956D9BB}"
+      DTS:From="Package\LIMPIAR_DATA_WAREHOUSE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 4"
+      DTS:To="Package\ETL_DIM_CLIENTE" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="169,42"
+          Id="Package\ETL_DIM_CLIENTE"
+          TopLeft="102,71" />
+        <NodeLayout
+          Size="159,42"
+          Id="Package\ETL_DIM_FECHA"
+          TopLeft="113,272" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\ETL_DIM_PRODUCTO"
+          TopLeft="94,137" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\ETL_DIM_SUCURSAL"
+          TopLeft="96,206" />
+        <NodeLayout
+          Size="181,42"
+          Id="Package\ETL_HECHO_VENTAS"
+          TopLeft="102,342" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="185.75,113">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24"
+              Start="0,0"
+              End="0,16.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="185,179">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27"
+              Start="0,0"
+              End="0,19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="188.75,248">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24"
+              Start="0,0"
+              End="0,16.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="192.5,314">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28"
+              Start="0,0"
+              End="0,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="220,42"
+          Id="Package\LIMPIAR_DATA_WAREHOUSE"
+          TopLeft="74,3" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 4]"
+          TopLeft="185.25,45">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26"
+              Start="0,0"
+              End="0,18.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\ETL_DIM_CLIENTE">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,42"
+          Id="Package\ETL_DIM_CLIENTE\Origen de ADO NET"
+          TopLeft="82,105" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\ETL_DIM_CLIENTE\Destino de OLE DB"
+          TopLeft="83,183" />
+        <EdgeLayout
+          Id="Package\ETL_DIM_CLIENTE.Paths[Salida de origen de ADO NET]"
+          TopLeft="167.5,147">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36"
+              Start="0,0"
+              End="0,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_CLIENTE\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_CLIENTE\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_DIM_FECHA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,42"
+          Id="Package\ETL_DIM_FECHA\Origen de ADO NET"
+          TopLeft="212,95" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\ETL_DIM_FECHA\Destino de OLE DB"
+          TopLeft="216,247" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\ETL_DIM_FECHA\Conversión de datos"
+          TopLeft="215,170" />
+        <EdgeLayout
+          Id="Package\ETL_DIM_FECHA.Paths[Salida de origen de ADO NET]"
+          TopLeft="300.25,137">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\ETL_DIM_FECHA.Paths[Salida de conversión de datos]"
+          TopLeft="301.25,212">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_FECHA\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_FECHA\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_DIM_PRODUCTO">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\ETL_DIM_PRODUCTO\Destino de OLE DB"
+          TopLeft="100,231" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\ETL_DIM_PRODUCTO\Origen de ADO NET"
+          TopLeft="95,138" />
+        <EdgeLayout
+          Id="Package\ETL_DIM_PRODUCTO.Paths[Salida de origen de ADO NET]"
+          TopLeft="182.5,180">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51"
+              Start="0,0"
+              End="0,43.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_PRODUCTO\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_PRODUCTO\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_DIM_SUCURSAL">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,42"
+          Id="Package\ETL_DIM_SUCURSAL\Origen de ADO NET"
+          TopLeft="231,121" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1"
+          TopLeft="232,195" />
+        <EdgeLayout
+          Id="Package\ETL_DIM_SUCURSAL.Paths[Salida de origen de ADO NET]"
+          TopLeft="318.75,163">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32"
+              Start="0,0"
+              End="0,24.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_SUCURSAL\Destino de OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DIM_SUCURSAL\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_HECHO_VENTAS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,42"
+          Id="Package\ETL_HECHO_VENTAS\Origen de ADO NET"
+          TopLeft="158,51" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\ETL_HECHO_VENTAS\Conversión de datos"
+          TopLeft="155,136" />
+        <EdgeLayout
+          Id="Package\ETL_HECHO_VENTAS.Paths[Salida de origen de ADO NET]"
+          TopLeft="243.25,93">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168,42"
+          Id="Package\ETL_HECHO_VENTAS\Destino de OLE DB"
+          TopLeft="159,207" />
+        <EdgeLayout
+          Id="Package\ETL_HECHO_VENTAS.Paths[Salida de conversión de datos]"
+          TopLeft="242.75,178">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29"
+              Start="0,0"
+              End="0,21.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_HECHO_VENTAS\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_HECHO_VENTAS\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
